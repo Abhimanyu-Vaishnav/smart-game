@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jigsaw Puzzle Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🎮 SmartGame Hub</div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>Jigsaw Puzzle</h1>
+            <div class="game-controls">
+                <button class="btn shuffle-btn" onclick="shufflePuzzle()">Shuffle</button>
+                <button class="btn reset-btn" onclick="resetPuzzle()">Reset</button>
+                <div class="timer">Time: <span id="timer">00:00</span></div>
+            </div>
+        </header>
+
+        <div class="game-board">
+            <div class="puzzle-container">
+                <div class="puzzle-grid" id="puzzle-grid">
+                    <!-- Puzzle pieces will be generated here -->
+                </div>
+            </div>
+
+            <div class="game-info">
+                <div class="moves-counter">
+                    <h3>Moves: <span id="moves">0</span></h3>
+                </div>
+                <div class="puzzle-type-selector">
+                    <h3>Puzzle Type:</h3>
+                    <select id="puzzleType" onchange="changePuzzleType()">
+                        <option value="numbers">Numbers</option>
+                        <option value="image">Image</option>
+                    </select>
+                </div>
+                <div class="image-selector" id="imageSelector" style="display: none;">
+                    <h3>Choose Image:</h3>
+                    <select id="imageChoice" onchange="changeImage()">
+                        <option value="gradient">🌈 Gradient</option>
+                        <option value="nature">🌲 Nature</option>
+                        <option value="space">🌌 Space</option>
+                        <option value="ocean">🌊 Ocean</option>
+                        <option value="sunset">🌅 Sunset</option>
+                        <option value="custom">📷 Upload Custom</option>
+                    </select>
+                    <div class="custom-upload" id="customUpload" style="display: none;">
+                        <input type="file" id="imageUpload" accept="image/*" onchange="uploadCustomImage()">
+                        <label for="imageUpload" class="upload-btn">📁 Choose File</label>
+                    </div>
+                </div>
+                <div class="difficulty-selector">
+                    <h3>Difficulty:</h3>
+                    <select id="difficulty" onchange="changeDifficulty()">
+                        <option value="3">Easy (3x3)</option>
+                        <option value="4" selected>Medium (4x4)</option>
+                        <option value="5">Hard (5x5)</option>
+                    </select>
+                </div>
+                <div class="preview">
+                    <h3>Preview</h3>
+                    <div class="preview-image" id="preview-image"></div>
+                </div>
+                <div class="position-guide">
+                    <h3>Position Guide</h3>
+                    <div class="position-grid" id="positionGrid"></div>
+                </div>
+                <div class="winning-history">
+                    <h3>Last Win</h3>
+                    <div class="history-content" id="historyContent">
+                        <p>No games completed yet</p>
+                    </div>
+                </div>
+                <div class="rules">
+                    <h3>How to Play</h3>
+                    <div class="rules-content">
+                        <p><strong>Goal:</strong> Arrange pieces in order</p>
+                        <p><strong>Move:</strong> Click tiles next to empty space</p>
+                        <p><strong>Tips:</strong> Use preview & position guide</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Win Modal -->
+    <div class="win-modal" id="winModal" style="display: none;">
+        <div class="win-content">
+            <h2>🎉 Congratulations!</h2>
+            <p id="winMessage">You solved the puzzle!</p>
+            <div class="win-stats">
+                <p>Moves: <span id="winMoves">0</span></p>
+                <p>Time: <span id="winTime">00:00</span></p>
+            </div>
+            <button class="btn" onclick="closeWinModal()">Play Again</button>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p>&copy; 2024 SmartGame Hub. All rights reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
