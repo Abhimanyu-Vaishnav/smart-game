@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🎮 SmartGame Hub</div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="main-content">
+        <div class="game-container">
+        <header class="game-header">
+            <h1>SUDOKU</h1>
+            <div class="controls">
+                <button class="btn new-game" id="newGame">New Game</button>
+                <button class="btn hint" id="hint">Hint</button>
+                <button class="btn history" id="history">History</button>
+            </div>
+        </header>
+        
+        <div class="game-info">
+            <div class="info-item">
+                <span class="label">Difficulty:</span>
+                <select class="difficulty-select">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                    <option value="expert">Expert</option>
+                </select>
+            </div>
+            <div class="info-item">
+                <span class="label">Time:</span>
+                <span class="timer">00:00</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Mistakes:</span>
+                <span class="mistakes">0/3</span>
+            </div>
+        </div>
+
+        <div class="sudoku-board">
+            <div class="grid-container">
+                <!-- 9x9 Sudoku grid -->
+                <div class="sudoku-grid" id="sudokuGrid">
+                    <!-- Grid cells will be generated here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="number-pad">
+            <button class="number-btn" data-number="1">1</button>
+            <button class="number-btn" data-number="2">2</button>
+            <button class="number-btn" data-number="3">3</button>
+            <button class="number-btn" data-number="4">4</button>
+            <button class="number-btn" data-number="5">5</button>
+            <button class="number-btn" data-number="6">6</button>
+            <button class="number-btn" data-number="7">7</button>
+            <button class="number-btn" data-number="8">8</button>
+            <button class="number-btn" data-number="9">9</button>
+            <button class="number-btn erase" data-number="0">✕</button>
+        </div>
+
+        <div class="game-actions">
+            <button class="btn action-btn" id="undo">Undo</button>
+            <button class="btn action-btn" id="notes">Notes</button>
+            <button class="btn action-btn" id="check">Check</button>
+            <button class="btn action-btn pause" id="pause">Pause</button>
+        </div>
+
+        <div class="history-modal" id="historyModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Game History</h2>
+                    <button class="close-btn" id="closeHistory">×</button>
+                </div>
+                <div class="history-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Games Played:</span>
+                        <span class="stat-value" id="gamesPlayed">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Best Time:</span>
+                        <span class="stat-value" id="bestTime">--:--</span>
+                    </div>
+                </div>
+                <div class="history-list" id="historyList"></div>
+                <button class="btn clear-history" id="clearHistory">Clear History</button>
+            </div>
+        </div>
+    </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 SmartGame Hub. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

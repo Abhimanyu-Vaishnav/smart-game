@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🎮 SmartGame Hub</div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">☀️</button></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="main-content">
+        <div class="container">
+        <header>
+            <h1>Tic Tac Toe</h1>
+        </header>
+        
+        <div class="game-mode">
+            <button class="mode-btn active" onclick="setGameMode('friend')">vs Friend</button>
+            <button class="mode-btn" onclick="setGameMode('computer')">vs Computer</button>
+        </div>
+        
+        <div class="difficulty" id="difficultySection" style="display: none;">
+            <button class="diff-btn active" onclick="setDifficulty('easy')">Easy</button>
+            <button class="diff-btn" onclick="setDifficulty('medium')">Medium</button>
+            <button class="diff-btn" onclick="setDifficulty('hard')">Hard</button>
+        </div>
+        
+        <div class="player-names" id="playerNames">
+            <input type="text" id="playerXName" placeholder="Player X Name" value="Player X">
+            <input type="text" id="playerOName" placeholder="Player O Name" value="Player O">
+        </div>
+        
+        <div class="stats" id="statsSection">
+            <div class="player-stats">
+                <span id="playerXStats">Player X: 0 wins (0%)</span>
+            </div>
+            <div class="player-stats">
+                <span id="playerOStats">Player O: 0 wins (0%)</span>
+            </div>
+        </div>
+        
+        <div class="game-info">
+            <div class="player-turn">Player X's Turn</div>
+            <button class="reset-btn" onclick="resetGame()">Reset Game</button>
+        </div>
+        
+        <div class="game-board">
+            <div class="cell" onclick="makeMove(0)"></div>
+            <div class="cell" onclick="makeMove(1)"></div>
+            <div class="cell" onclick="makeMove(2)"></div>
+            <div class="cell" onclick="makeMove(3)"></div>
+            <div class="cell" onclick="makeMove(4)"></div>
+            <div class="cell" onclick="makeMove(5)"></div>
+            <div class="cell" onclick="makeMove(6)"></div>
+            <div class="cell" onclick="makeMove(7)"></div>
+            <div class="cell" onclick="makeMove(8)"></div>
+        </div>
+        
+        <div class="winner-message" id="winnerMessage"></div>
+        
+        <div class="game-end-options" id="gameEndOptions" style="display: none;">
+            <button class="end-btn" onclick="newGame()">New Game</button>
+            <button class="end-btn" onclick="nextRound()">Next Round</button>
+        </div>
+        
+        <div class="history">
+            <div class="history-header">
+                <h3>Game History</h3>
+                <button class="clear-btn" onclick="clearHistory()" id="clearBtn" style="display: none;">Clear</button>
+            </div>
+            <div class="history-list" id="historyList">No games played yet</div>
+        </div>
+    </div>
+    </main>
+    
+    <footer class="footer">
+        <p>&copy; 2024 SmartGame Hub. All rights reserved.</p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Snake Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🎮 SmartGame Hub</div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main>
+        <div class="game-container">
+        <div class="header">
+            <h1>🐍 ROYAL SNAKE</h1>
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button>
+        </div>
+        
+        <div class="score-board">
+            <div>Score: <span class="score" id="score">0</span></div>
+            <div>High Score: <span class="high-score" id="highScore">0</span></div>
+        </div>
+
+        <div class="stage-info" id="stageInfo">Stage 1: Forest</div>
+
+        <div class="game-stats">
+            <div>Level: <span id="level">1</span></div>
+            <div>Speed: <span id="speed">Easy</span></div>
+            <div>Length: <span id="length">1</span></div>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+        </div>
+
+        <div class="controls">
+            <div></div>
+            <button class="control-btn" onclick="changeDirection('up')">↑</button>
+            <div></div>
+            <button class="control-btn" onclick="changeDirection('left')">←</button>
+            <button class="control-btn" onclick="togglePause()">⏸</button>
+            <button class="control-btn" onclick="changeDirection('right')">→</button>
+            <div></div>
+            <button class="control-btn" onclick="changeDirection('down')">↓</button>
+            <div></div>
+        </div>
+
+        <div class="settings">
+            <div class="setting-group">
+                <label>Difficulty</label>
+                <div>
+                    <button class="setting-btn active" onclick="setDifficulty('easy')">Easy</button>
+                    <button class="setting-btn" onclick="setDifficulty('normal')">Normal</button>
+                    <button class="setting-btn" onclick="setDifficulty('hard')">Hard</button>
+                </div>
+            </div>
+            <div class="setting-group">
+                <label>Sound</label>
+                <button class="setting-btn active" onclick="toggleSound()" id="soundBtn">ON</button>
+            </div>
+        </div>
+
+        <button class="start-btn" onclick="startGame()">START GAME</button>
+
+        <div class="instructions">
+            <p>Use arrow keys or buttons to control the snake</p>
+            <p>Eat the red food to grow and increase your score</p>
+            <p>🟢 Stage 2+: Nokia wrap-around mode enabled!</p>
+            <p>⚫ Avoid obstacles that appear in higher stages</p>
+        </div>
+
+        <div class="game-over" id="gameOver">
+            <h2>Game Over!</h2>
+            <p>Final Score: <span id="finalScore">0</span></p>
+            <p>Stage Reached: <span id="finalStage">1</span></p>
+            <button class="start-btn" onclick="restartGame()">Play Again</button>
+        </div>
+    </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 SmartGame Hub. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
