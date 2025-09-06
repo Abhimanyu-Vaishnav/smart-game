@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGame Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #1a1a1a;
+            min-height: 100vh;
+            color: #e0e0e0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: #2d2d2d;
+            padding: 15px 0;
+            border-bottom: 2px solid #444;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #dc143c;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #dc143c;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .footer {
+            background: #2d2d2d;
+            padding: 20px 0;
+            border-top: 2px solid #444;
+            text-align: center;
+            color: #888;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            border: 2px solid #444;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: #dc143c;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #888;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .game-card {
+            background: #2d2d2d;
+            border-radius: 15px;
+            padding: 30px 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid #444;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            border-color: #dc143c;
+            box-shadow: 0 15px 30px rgba(220, 20, 60, 0.3);
+        }
+
+        .game-card.available {
+            background: linear-gradient(135deg, #2d2d2d 0%, #3a3a3a 100%);
+        }
+
+        .game-card.available:hover {
+            background: linear-gradient(135deg, #3a3a3a 0%, #4a4a4a 100%);
+        }
+
+        .game-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .game-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #e0e0e0;
+        }
+
+        .game-description {
+            font-size: 0.9rem;
+            color: #888;
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        .coming-soon {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .coming-soon:hover {
+            transform: none;
+            border-color: #444;
+            box-shadow: none;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #8b0000;
+            color: #e0e0e0;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .games-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 20px;
+            }
+            .nav-links {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🎮 SmartGame Hub</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <h1>🎮 SmartGame Hub</h1>
+            <p class="subtitle">Choose your favorite game and start playing!</p>
+        
+        <div class="games-grid">
+            <div class="game-card available" onclick="playGame('snake-game')">
+                <div class="game-icon">🐍</div>
+                <div class="game-title">Snake Game</div>
+                <div class="game-description">Classic snake game - eat food, grow longer, avoid walls!</div>
+            </div>
+
+            <div class="game-card available" onclick="playGame('tic-tac-toe')">
+                <div class="game-icon">⭕</div>
+                <div class="game-title">Tic Tac Toe</div>
+                <div class="game-description">Strategic X's and O's - get three in a row to win!</div>
+            </div>
+
+            <div class="game-card available" onclick="playGame('sudoko-game')">
+                <div class="game-icon">🔢</div>
+                <div class="game-title">Sudoku</div>
+                <div class="game-description">Number puzzle - fill the grid with digits 1-9!</div>
+            </div>
+
+            <div class="game-card coming-soon">
+                <div class="game-icon">🃏</div>
+                <div class="game-title">Memory Game</div>
+                <div class="game-description">Match pairs of cards to test your memory!</div>
+                <div class="badge">Coming Soon</div>
+            </div>
+
+            <div class="game-card coming-soon">
+                <div class="game-icon">💎</div>
+                <div class="game-title">Tetris</div>
+                <div class="game-description">Arrange falling blocks to clear lines!</div>
+                <div class="badge">Coming Soon</div>
+            </div>
+
+            <div class="game-card coming-soon">
+                <div class="game-icon">🎯</div>
+                <div class="game-title">Breakout</div>
+                <div class="game-description">Break bricks with a bouncing ball!</div>
+                <div class="badge">Coming Soon</div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 SmartGame Hub. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function playGame(gameName) {
+            window.location.href = `./${gameName}/index.html`;
+        }
+    </script>
+</body>
+</html>
