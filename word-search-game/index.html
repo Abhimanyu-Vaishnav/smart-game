@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Search - SmartGame Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🎮 SmartGame Hub</div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="game-container">
+            <div class="game-header">
+                <h1>🔤 Word Search</h1>
+                <div class="game-info">
+                    <div class="score-container">
+                        <div class="score-label">Found</div>
+                        <div class="score" id="found-count">0</div>
+                    </div>
+                    <div class="timer-container">
+                        <div class="timer-label">Time</div>
+                        <div class="timer" id="timer">00:00</div>
+                    </div>
+                    <div class="level-container">
+                        <div class="level-label">Level</div>
+                        <div class="level" id="level">1</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-instructions">
+                <p>Find all hidden words in the grid!</p>
+                <p>Click and drag to select words horizontally, vertically, or diagonally</p>
+            </div>
+
+            <div class="game-controls">
+                <button class="btn-primary" onclick="newGame()">New Game</button>
+                <button class="btn-secondary" onclick="showHint()">Hint</button>
+                <button class="btn-secondary" onclick="goHome()">Back to Hub</button>
+            </div>
+
+            <div class="game-content">
+                <div class="grid-container">
+                    <div class="word-grid" id="word-grid"></div>
+                </div>
+                
+                <div class="words-panel">
+                    <h3>Find These Words:</h3>
+                    <div class="words-list" id="words-list"></div>
+                </div>
+            </div>
+
+            <div class="game-message" id="game-message">
+                <div class="message-content">
+                    <h2 id="message-title">Level Complete!</h2>
+                    <p id="message-text">Great job! Ready for the next level?</p>
+                    <button class="btn-primary" onclick="nextLevel()">Next Level</button>
+                    <button class="btn-secondary" onclick="newGame()">Play Again</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 SmartGame Hub. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const themeBtn = document.getElementById('themeBtn');
+            
+            if (body.getAttribute('data-theme') === 'light') {
+                body.removeAttribute('data-theme');
+                themeBtn.textContent = '🌙';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.setAttribute('data-theme', 'light');
+                themeBtn.textContent = '☀️';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        function goHome() {
+            window.location.href = '../index.html';
+        }
+
+        function newGame() {
+            // Game logic will be added later
+        }
+
+        function showHint() {
+            // Hint logic will be added later
+        }
+
+        function nextLevel() {
+            // Next level logic will be added later
+        }
+
+        // Load saved theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeBtn = document.getElementById('themeBtn');
+            
+            if (savedTheme === 'light') {
+                document.body.setAttribute('data-theme', 'light');
+                themeBtn.textContent = '☀️';
+            }
+        });
+    </script>
+</body>
+</html>
