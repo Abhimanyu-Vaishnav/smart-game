@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2048 - SmartGame Hub</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
     <nav class="navbar">
@@ -87,42 +88,6 @@
         <p>&copy; 2024 SmartGame Hub. All rights reserved.</p>
     </footer>
 
-    <script>
-        function toggleTheme() {
-            const body = document.body;
-            const themeBtn = document.getElementById('themeBtn');
-            
-            if (body.getAttribute('data-theme') === 'light') {
-                body.removeAttribute('data-theme');
-                themeBtn.textContent = '🌙';
-                localStorage.setItem('theme', 'dark');
-            } else {
-                body.setAttribute('data-theme', 'light');
-                themeBtn.textContent = '☀️';
-                localStorage.setItem('theme', 'light');
-            }
-        }
 
-        function goHome() {
-            window.location.href = '../index.html';
-        }
-
-        function newGame() {
-            // Game logic will be implemented here
-            document.getElementById('score').textContent = '0';
-            document.getElementById('game-message').style.display = 'none';
-        }
-
-        // Load saved theme
-        document.addEventListener('DOMContentLoaded', function() {
-            const savedTheme = localStorage.getItem('theme');
-            const themeBtn = document.getElementById('themeBtn');
-            
-            if (savedTheme === 'light') {
-                document.body.setAttribute('data-theme', 'light');
-                themeBtn.textContent = '☀️';
-            }
-        });
-    </script>
 </body>
 </html>
