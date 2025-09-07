@@ -5,17 +5,38 @@ class WordSearchGame {
         this.words = [];
         this.foundWords = [];
         this.currentLevel = 1;
+        this.currentStage = 1;
         this.timer = 0;
         this.timerInterval = null;
         this.isSelecting = false;
         this.startCell = null;
         this.selectedCells = [];
         this.wordLists = {
-            1: ['CAT', 'DOG', 'BIRD', 'FISH', 'LION'],
-            2: ['APPLE', 'GRAPE', 'ORANGE', 'BANANA', 'CHERRY'],
-            3: ['COMPUTER', 'KEYBOARD', 'MOUSE', 'SCREEN', 'LAPTOP'],
-            4: ['JAVASCRIPT', 'PYTHON', 'CODING', 'PROGRAM', 'FUNCTION'],
-            5: ['ADVENTURE', 'CHALLENGE', 'DISCOVERY', 'JOURNEY', 'TREASURE']
+            1: {
+                1: ['CAT', 'DOG', 'BIRD', 'FISH', 'LION', 'BEAR', 'WOLF', 'DEER', 'FROG', 'DUCK'],
+                2: ['TIGER', 'EAGLE', 'SHARK', 'HORSE', 'SNAKE', 'MOUSE', 'RABBIT', 'TURTLE', 'MONKEY', 'ZEBRA'],
+                3: ['ELEPHANT', 'GIRAFFE', 'PENGUIN', 'DOLPHIN', 'OCTOPUS', 'BUTTERFLY', 'KANGAROO', 'LEOPARD', 'CHEETAH', 'RHINOCEROS']
+            },
+            2: {
+                1: ['APPLE', 'GRAPE', 'ORANGE', 'BANANA', 'CHERRY', 'LEMON', 'PEACH', 'BERRY', 'MANGO', 'MELON'],
+                2: ['STRAWBERRY', 'PINEAPPLE', 'BLUEBERRY', 'RASPBERRY', 'BLACKBERRY', 'WATERMELON', 'GRAPEFRUIT', 'TANGERINE', 'COCONUT', 'PAPAYA'],
+                3: ['POMEGRANATE', 'DRAGONFRUIT', 'PASSIONFRUIT', 'STARFRUIT', 'KIWIFRUIT', 'CANTALOUPE', 'HONEYDEW', 'CRANBERRY', 'GOOSEBERRY', 'ELDERBERRY']
+            },
+            3: {
+                1: ['COMPUTER', 'KEYBOARD', 'MOUSE', 'SCREEN', 'LAPTOP', 'TABLET', 'PHONE', 'CAMERA', 'PRINTER', 'SPEAKER'],
+                2: ['SMARTPHONE', 'HEADPHONES', 'MICROPHONE', 'WEBCAM', 'ROUTER', 'MODEM', 'SCANNER', 'PROJECTOR', 'MONITOR', 'CHARGER'],
+                3: ['MOTHERBOARD', 'PROCESSOR', 'GRAPHICS', 'MEMORY', 'STORAGE', 'BLUETOOTH', 'WIRELESS', 'ETHERNET', 'SOFTWARE', 'HARDWARE']
+            },
+            4: {
+                1: ['JAVASCRIPT', 'PYTHON', 'CODING', 'PROGRAM', 'FUNCTION', 'VARIABLE', 'ARRAY', 'OBJECT', 'STRING', 'NUMBER'],
+                2: ['ALGORITHM', 'DATABASE', 'FRAMEWORK', 'LIBRARY', 'DEBUGGING', 'COMPILER', 'INTERPRETER', 'SYNTAX', 'BOOLEAN', 'INTEGER'],
+                3: ['PROGRAMMING', 'DEVELOPMENT', 'ARCHITECTURE', 'OPTIMIZATION', 'REFACTORING', 'DEPLOYMENT', 'REPOSITORY', 'VERSION', 'CONTROL', 'TESTING']
+            },
+            5: {
+                1: ['ADVENTURE', 'CHALLENGE', 'DISCOVERY', 'JOURNEY', 'TREASURE', 'MYSTERY', 'QUEST', 'EXPLORE', 'WONDER', 'MAGIC'],
+                2: ['EXPEDITION', 'EXPLORATION', 'INVESTIGATION', 'REVELATION', 'ACHIEVEMENT', 'ACCOMPLISHMENT', 'BREAKTHROUGH', 'TRIUMPH', 'VICTORY', 'SUCCESS'],
+                3: ['EXTRAORDINARY', 'MAGNIFICENT', 'SPECTACULAR', 'PHENOMENAL', 'INCREDIBLE', 'OUTSTANDING', 'REMARKABLE', 'EXCEPTIONAL', 'LEGENDARY', 'UNFORGETTABLE']
+            }
         };
         this.init();
     }
@@ -47,7 +68,7 @@ class WordSearchGame {
     }
 
     generatePuzzle() {
-        this.words = [...this.wordLists[this.currentLevel]];
+        this.words = [...this.wordLists[this.currentLevel][this.currentStage]];
         this.foundWords = [];
         this.fillGridWithRandom();
         this.placeWords();
@@ -247,6 +268,7 @@ class WordSearchGame {
     updateDisplay() {
         document.getElementById('found-count').textContent = this.foundWords.length;
         document.getElementById('level').textContent = this.currentLevel;
+        document.getElementById('stage').textContent = this.currentStage;
     }
 
     startTimer() {
@@ -268,18 +290,24 @@ class WordSearchGame {
 
     levelComplete() {
         this.stopTimer();
-        document.getElementById('message-title').textContent = 'Level Complete!';
+        const isLastStage = this.currentStage === 3;
+        const title = isLastStage ? 'Level Complete!' : 'Stage Complete!';
+        document.getElementById('message-title').textContent = title;
         document.getElementById('message-text').textContent = `Great job! You found all words in ${Math.floor(this.timer / 60)}:${(this.timer % 60).toString().padStart(2, '0')}`;
         document.getElementById('game-message').style.display = 'flex';
     }
 
     nextLevel() {
-        if (this.currentLevel < 5) {
+        if (this.currentStage < 3) {
+            this.currentStage++;
+            this.newGame();
+        } else if (this.currentLevel < 5) {
             this.currentLevel++;
+            this.currentStage = 1;
             this.newGame();
         } else {
             document.getElementById('message-title').textContent = 'Game Complete!';
-            document.getElementById('message-text').textContent = 'Congratulations! You completed all levels!';
+            document.getElementById('message-text').textContent = 'Congratulations! You completed all levels and stages!';
         }
         document.getElementById('game-message').style.display = 'none';
     }
@@ -288,7 +316,7 @@ class WordSearchGame {
         const unFoundWords = this.words.filter(word => !this.foundWords.includes(word));
         if (unFoundWords.length === 0) return;
         
-        const hintWord = unFoundWords[0];
+        const hintWord = unFoundWords[Math.floor(Math.random() * unFoundWords.length)];
         const wordElement = document.querySelector(`[data-word="${hintWord}"]`);
         if (wordElement) {
             wordElement.style.background = 'var(--accent-red)';

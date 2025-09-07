@@ -131,7 +131,7 @@ body {
     flex-wrap: wrap;
 }
 
-.score-container, .timer-container, .level-container {
+.score-container, .timer-container, .level-container, .stage-container {
     background: var(--bg-secondary);
     padding: 10px 20px;
     border-radius: 10px;
@@ -139,14 +139,14 @@ body {
     min-width: 80px;
 }
 
-.score-label, .timer-label, .level-label {
+.score-label, .timer-label, .level-label, .stage-label {
     font-size: 0.8rem;
     color: var(--text-secondary);
     text-transform: uppercase;
     font-weight: bold;
 }
 
-.score, .timer, .level {
+.score, .timer, .level, .stage {
     font-size: 1.5rem;
     font-weight: bold;
     color: var(--text-primary);
@@ -366,7 +366,7 @@ body {
         gap: 10px;
     }
     
-    .score-container, .timer-container, .level-container {
+    .score-container, .timer-container, .level-container, .stage-container {
         min-width: 60px;
         padding: 8px 12px;
     }
