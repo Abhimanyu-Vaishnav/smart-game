@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2048 - SmartGame Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🎮 SmartGame Hub</div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="game-container">
+            <div class="game-header">
+                <h1>🎲 2048</h1>
+                <div class="game-info">
+                    <div class="score-container">
+                        <div class="score-label">Score</div>
+                        <div class="score" id="score">0</div>
+                    </div>
+                    <div class="best-container">
+                        <div class="best-label">Best</div>
+                        <div class="best" id="best">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-instructions">
+                <p>Join the tiles, get to <strong>2048!</strong></p>
+                <p>Use arrow keys or swipe to move tiles</p>
+            </div>
+
+            <div class="game-controls">
+                <button class="btn-primary" onclick="newGame()">New Game</button>
+                <button class="btn-secondary" onclick="goHome()">Back to Hub</button>
+            </div>
+
+            <div class="grid-container">
+                <div class="grid-row">
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                </div>
+                <div class="grid-row">
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                </div>
+                <div class="grid-row">
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                </div>
+                <div class="grid-row">
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                </div>
+                <div class="tile-container" id="tile-container"></div>
+            </div>
+
+            <div class="game-message" id="game-message">
+                <div class="message-content">
+                    <h2 id="message-title">Game Over!</h2>
+                    <p id="message-text">Try again?</p>
+                    <button class="btn-primary" onclick="newGame()">Try Again</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 SmartGame Hub. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const themeBtn = document.getElementById('themeBtn');
+            
+            if (body.getAttribute('data-theme') === 'light') {
+                body.removeAttribute('data-theme');
+                themeBtn.textContent = '🌙';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.setAttribute('data-theme', 'light');
+                themeBtn.textContent = '☀️';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        function goHome() {
+            window.location.href = '../index.html';
+        }
+
+        function newGame() {
+            // Game logic will be implemented here
+            document.getElementById('score').textContent = '0';
+            document.getElementById('game-message').style.display = 'none';
+        }
+
+        // Load saved theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeBtn = document.getElementById('themeBtn');
+            
+            if (savedTheme === 'light') {
+                document.body.setAttribute('data-theme', 'light');
+                themeBtn.textContent = '☀️';
+            }
+        });
+    </script>
+</body>
+</html>
