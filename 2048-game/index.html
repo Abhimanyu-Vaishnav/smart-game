@@ -24,6 +24,16 @@
         <div class="game-container">
             <div class="game-header">
                 <h1>🎲 2048</h1>
+                <div class="level-info">
+                    <div class="level-container">
+                        <div class="level-label">Level</div>
+                        <div class="level" id="level">1</div>
+                    </div>
+                    <div class="stage-container">
+                        <div class="stage-label">Stage</div>
+                        <div class="stage" id="stage">1</div>
+                    </div>
+                </div>
                 <div class="game-info">
                     <div class="score-container">
                         <div class="score-label">Score</div>
@@ -37,13 +47,25 @@
             </div>
 
             <div class="game-instructions">
-                <p>Join the tiles, get to <strong>2048!</strong></p>
+                <p id="level-goal">Join the tiles, get to <strong>2048!</strong></p>
                 <p>Use arrow keys or swipe to move tiles</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
             </div>
 
             <div class="game-controls">
                 <button class="btn-primary" onclick="newGame()">New Game</button>
+                <button class="btn-secondary" onclick="selectLevel()">Select Level</button>
                 <button class="btn-secondary" onclick="goHome()">Back to Hub</button>
+            </div>
+
+            <div class="level-selector" id="level-selector">
+                <div class="selector-content">
+                    <h3>Select Level & Stage</h3>
+                    <div class="levels-grid" id="levels-grid"></div>
+                    <button class="btn-secondary" onclick="closeLevelSelector()">Close</button>
+                </div>
             </div>
 
             <div class="grid-container">

@@ -4,6 +4,11 @@ class Game2048 {
         this.score = 0;
         this.bestScore = localStorage.getItem('2048-best') || 0;
         this.size = 4;
+        this.currentLevel = parseInt(localStorage.getItem('2048-level')) || 1;
+        this.currentStage = parseInt(localStorage.getItem('2048-stage')) || 1;
+        this.maxLevel = parseInt(localStorage.getItem('2048-max-level')) || 1;
+        this.maxStage = parseInt(localStorage.getItem('2048-max-stage')) || 1;
+        this.levels = this.initializeLevels();
         this.init();
     }
 
@@ -13,11 +18,23 @@ class Game2048 {
         this.addRandomTile();
         this.updateDisplay();
         this.setupEventListeners();
+        this.updateLevelDisplay();
+        this.generateLevelSelector();
         document.getElementById('best').textContent = this.bestScore;
     }
 
     createGrid() {
         this.grid = Array(this.size).fill().map(() => Array(this.size).fill(0));
+    }
+
+    initializeLevels() {
+        return {
+            1: { stages: 3, goal: 2048, startTiles: 2, name: "Beginner" },
+            2: { stages: 4, goal: 4096, startTiles: 3, name: "Intermediate" },
+            3: { stages: 5, goal: 8192, startTiles: 4, name: "Advanced" },
+            4: { stages: 6, goal: 16384, startTiles: 5, name: "Expert" },
+            5: { stages: 7, goal: 32768, startTiles: 6, name: "Master" }
+        };
     }
 
     addRandomTile() {
@@ -32,7 +49,9 @@ class Game2048 {
         
         if (emptyCells.length > 0) {
             const randomCell = emptyCells[Math.floor(Math.random() * emptyCells.length)];
-            this.grid[randomCell.x][randomCell.y] = Math.random() < 0.9 ? 2 : 4;
+            const level = this.levels[this.currentLevel];
+            const probability = this.currentLevel > 2 ? 0.8 : 0.9;
+            this.grid[randomCell.x][randomCell.y] = Math.random() < probability ? 2 : 4;
         }
     }
 
@@ -122,7 +141,16 @@ class Game2048 {
             this.updateDisplay();
             
             if (this.checkWin()) {
-                this.showMessage('You Win!', 'Congratulations! You reached 2048!');
+                const isLastStage = this.currentStage === this.levels[this.currentLevel].stages;
+                const isLastLevel = this.currentLevel === 5;
+                
+                if (isLastLevel && isLastStage) {
+                    this.showMessage('Game Complete!', 'Congratulations! You\'ve mastered all levels!');
+                } else if (isLastStage) {
+                    this.showMessage('Level Complete!', `Level ${this.currentLevel} completed! Moving to next level.`);
+                } else {
+                    this.showMessage('Stage Complete!', `Stage ${this.currentStage} completed! Next stage unlocked.`);
+                }
             } else if (this.checkGameOver()) {
                 this.showMessage('Game Over!', 'No more moves available. Try again?');
             }
@@ -234,9 +262,10 @@ class Game2048 {
     }
 
     checkWin() {
+        const goal = this.levels[this.currentLevel].goal;
         for (let i = 0; i < this.size; i++) {
             for (let j = 0; j < this.size; j++) {
-                if (this.grid[i][j] === 2048) {
+                if (this.grid[i][j] >= goal) {
                     return true;
                 }
             }
@@ -271,15 +300,103 @@ class Game2048 {
         document.getElementById('message-title').textContent = title;
         document.getElementById('message-text').textContent = text;
         document.getElementById('game-message').style.display = 'flex';
+        
+        if (title === 'Stage Complete!' || title === 'Level Complete!') {
+            this.unlockNextStage();
+        }
     }
 
     newGame() {
         this.score = 0;
         this.createGrid();
-        this.addRandomTile();
-        this.addRandomTile();
+        const startTiles = this.levels[this.currentLevel].startTiles;
+        for (let i = 0; i < startTiles; i++) {
+            this.addRandomTile();
+        }
         this.updateDisplay();
+        this.updateLevelDisplay();
         document.getElementById('game-message').style.display = 'none';
+    }
+
+    updateLevelDisplay() {
+        document.getElementById('level').textContent = this.currentLevel;
+        document.getElementById('stage').textContent = this.currentStage;
+        const goal = this.levels[this.currentLevel].goal;
+        document.getElementById('level-goal').innerHTML = `Get to <strong>${goal}</strong> to complete this stage!`;
+        
+        const progress = (this.currentStage - 1) / this.levels[this.currentLevel].stages * 100;
+        document.getElementById('progress-fill').style.width = `${progress}%`;
+    }
+
+    unlockNextStage() {
+        if (this.currentStage < this.levels[this.currentLevel].stages) {
+            this.currentStage++;
+            localStorage.setItem('2048-stage', this.currentStage);
+            if (this.currentStage > this.maxStage) {
+                this.maxStage = this.currentStage;
+                localStorage.setItem('2048-max-stage', this.maxStage);
+            }
+        } else if (this.currentLevel < 5) {
+            this.currentLevel++;
+            this.currentStage = 1;
+            localStorage.setItem('2048-level', this.currentLevel);
+            localStorage.setItem('2048-stage', this.currentStage);
+            if (this.currentLevel > this.maxLevel) {
+                this.maxLevel = this.currentLevel;
+                localStorage.setItem('2048-max-level', this.maxLevel);
+            }
+        }
+        this.generateLevelSelector();
+    }
+
+    selectLevelStage(level, stage) {
+        if (level <= this.maxLevel && (level < this.maxLevel || stage <= this.maxStage)) {
+            this.currentLevel = level;
+            this.currentStage = stage;
+            localStorage.setItem('2048-level', level);
+            localStorage.setItem('2048-stage', stage);
+            this.newGame();
+            this.closeLevelSelector();
+        }
+    }
+
+    generateLevelSelector() {
+        const grid = document.getElementById('levels-grid');
+        grid.innerHTML = '';
+        
+        for (let level = 1; level <= 5; level++) {
+            const levelDiv = document.createElement('div');
+            levelDiv.className = 'level-group';
+            levelDiv.innerHTML = `<h4>Level ${level} - ${this.levels[level].name}</h4>`;
+            
+            const stagesDiv = document.createElement('div');
+            stagesDiv.className = 'stages-row';
+            
+            for (let stage = 1; stage <= this.levels[level].stages; stage++) {
+                const stageBtn = document.createElement('button');
+                stageBtn.className = 'stage-btn';
+                stageBtn.textContent = stage;
+                
+                const isUnlocked = level < this.maxLevel || (level === this.maxLevel && stage <= this.maxStage);
+                const isCurrent = level === this.currentLevel && stage === this.currentStage;
+                
+                if (isCurrent) stageBtn.classList.add('current');
+                if (!isUnlocked) stageBtn.classList.add('locked');
+                
+                if (isUnlocked) {
+                    stageBtn.onclick = () => this.selectLevelStage(level, stage);
+                }
+                
+                stagesDiv.appendChild(stageBtn);
+            }
+            
+            levelDiv.appendChild(stagesDiv);
+            grid.appendChild(levelDiv);
+        }
+    }
+
+    closeLevelSelector() {
+        document.getElementById('level-selector').style.display = 'none';
     }
 }
 
@@ -305,6 +422,14 @@ function goHome() {
 
 function newGame() {
     game.newGame();
+}
+
+function selectLevel() {
+    document.getElementById('level-selector').style.display = 'flex';
+}
+
+function closeLevelSelector() {
+    game.closeLevelSelector();
 }
 
 // Initialize game
